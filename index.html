@@ -273,7 +273,7 @@ details summary span.det-line{flex:1;height:1px;background:var(--green-light)}
 .inf-card{background:#fff;border:1px solid #dde8e2;border-radius:12px;overflow:hidden;margin-bottom:1rem}
 .inf-card-header{padding:10px 1.5rem;border-bottom:1px solid #dde8e2}
 .inf-card-title{font-size:11px;font-weight:600;color:#4a7a60;text-transform:uppercase;letter-spacing:.07em}
-.form-row{display:grid;grid-template-columns:110px 90px 80px 90px 90px 110px 110px 70px 90px 130px 70px;gap:6px;padding:.9rem 1.2rem;align-items:end}
+.form-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px;padding:.9rem 1.2rem;align-items:end}
 .fg-label{font-size:10px;color:#6b8c7a;font-weight:600;margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;display:block}
 .fg-input{width:100%;border:1px solid #c8ddd2;border-radius:8px;padding:7px 9px;font-size:12.5px;font-family:inherit;color:#1a1a1a;background:#fff;outline:none;text-transform:uppercase;height:36px}
 .fg-input[type=date],.fg-input[type=number]{text-transform:none}
@@ -751,9 +751,12 @@ tbody tr:hover{background:#fafcfb}
     <div class="form-row">
       <div><label class="fg-label">Date</label><input type="date" id="fData" class="fg-input"/></div>
       <div><label class="fg-label">Type</label><select id="fTipo" class="fg-input"><option value="COMPRA">PURCHASE</option><option value="VENDA">SALE</option></select></div>
+      <div><label class="fg-label">Client</label><input type="text" id="fCliente" class="fg-input" placeholder="—" list="cliente-list" autocomplete="off"/></div>
       <div><label class="fg-label">Bags</label><input type="number" id="fSacas" class="fg-input" placeholder="0" min="0"/></div>
       <div><label class="fg-label">Quality</label><input type="text" id="fQual" class="fg-input" placeholder="BC2"/></div>
-      <div><label class="fg-label">Diff</label><input type="number" id="fDif" class="fg-input" placeholder="0.00" step="0.01"/></div>
+      <div><label class="fg-label">Diff MTGB</label><input type="number" id="fDif" class="fg-input" placeholder="0.00" step="0.01"/></div>
+      <div><label class="fg-label">Diff Bica</label><input type="number" id="fDifBica" class="fg-input" placeholder="—" step="0.01"/></div>
+      <div><label class="fg-label">Diff Lowgrades</label><input type="number" id="fDifLow" class="fg-input" placeholder="—" step="0.01"/></div>
       <div><label class="fg-label">Variety</label><select id="fEspecie" class="fg-input"><option value="ARÁBICA">ARÁBICA</option><option value="CONILON">CONILON</option></select></div>
       <div style="position:relative"><label class="fg-label">Term</label>
         <input type="text" id="fTerm" class="fg-input" placeholder="ex: nyu26" autocomplete="off"
@@ -776,6 +779,7 @@ tbody tr:hover{background:#fafcfb}
       </div>
       <div style="display:flex;flex-direction:column"><label class="fg-label" style="visibility:hidden">x</label><button class="btn-add-inf" id="btnAddInf" onclick="addInfRow()">+ Add</button></div>
     </div>
+    <datalist id="cliente-list"></datalist>
   </div>
   <div class="toolbar">
     <div class="seg" id="segTipo">
@@ -846,8 +850,8 @@ tbody tr:hover{background:#fafcfb}
     <div class="tbl-wrap">
       <table>
         <thead><tr>
-          <th style="width:110px">Date</th><th style="width:90px">Type</th><th style="width:80px">Bags</th>
-          <th style="width:100px">Quality</th><th style="width:90px">Variety</th><th>Diff</th>
+          <th style="width:110px">Date</th><th style="width:90px">Type</th><th style="width:110px">Client</th><th style="width:80px">Bags</th>
+          <th style="width:100px">Quality</th><th style="width:90px">Variety</th><th>Diff MTGB</th><th>Diff Bica</th><th>Diff Lowgrades</th>
           <th style="width:130px">Certificate</th>
           <th style="width:90px">Term</th><th style="width:60px">Lots</th>
           <th style="width:100px">Hedge Date</th>
@@ -941,9 +945,12 @@ tbody tr:hover{background:#fafcfb}
     <div class="modal-grid">
       <div><label class="fg-label">Date</label><input type="date" id="eData" class="fg-input" style="text-transform:none"/></div>
       <div><label class="fg-label">Type</label><select id="eTipo" class="fg-input"><option value="COMPRA">PURCHASE</option><option value="VENDA">SALE</option></select></div>
+      <div><label class="fg-label">Client</label><input type="text" id="eCliente" class="fg-input" list="cliente-list" autocomplete="off"/></div>
       <div><label class="fg-label">Bags</label><input type="number" id="eSacas" class="fg-input" style="text-transform:none"/></div>
       <div><label class="fg-label">Quality</label><input type="text" id="eQual" class="fg-input"/></div>
-      <div><label class="fg-label">Diff</label><input type="number" id="eDif" class="fg-input" step="0.01" style="text-transform:none"/></div>
+      <div><label class="fg-label">Diff MTGB</label><input type="number" id="eDif" class="fg-input" step="0.01" style="text-transform:none"/></div>
+      <div><label class="fg-label">Diff Bica</label><input type="number" id="eDifBica" class="fg-input" step="0.01" placeholder="—" style="text-transform:none"/></div>
+      <div><label class="fg-label">Diff Lowgrades</label><input type="number" id="eDifLow" class="fg-input" step="0.01" placeholder="—" style="text-transform:none"/></div>
       <div><label class="fg-label">Variety</label><select id="eEspecie" class="fg-input"><option value="ARÁBICA">ARÁBICA</option><option value="CONILON">CONILON</option></select></div>
       <div><label class="fg-label">Term</label><select id="eTerm" class="fg-input"></select></div>
       <div><label class="fg-label">Lots</label><input type="number" id="eLots" class="fg-input" step="0.5" placeholder="—"/></div>
@@ -3197,6 +3204,7 @@ function renderInf(){
   renderQualidade(data);
   renderRisk();
   const isAdmin=userRole==='admin';
+  atualizaListaClientes();
   data.forEach(r=>{
     const tr=document.createElement('tr');
     const d=Number(r.dif);
@@ -3204,9 +3212,12 @@ function renderInf(){
     const rid=Number(r.id);
     tr.innerHTML=`<td>${esc(fmtDate(r.data))}</td>
       <td><span class="badge ${r.tipo==='COMPRA'?'badge-c':'badge-v'}">${r.tipo==='COMPRA'?'PURCHASE':'SALE'}</span></td>
+      <td style="font-size:11px;font-weight:500;color:#2d4a3e">${esc(r.cliente||'—')}</td>
       <td>${esc(r.sacas)}</td><td>${esc(r.qual||'—')}</td>
       <td><span class="badge ${espBadge}">${esc(r.especie||'ARABICA')}</span></td>
       <td class="${d<0?'dif-neg':'dif-pos'}">${fmt2(d)}</td>
+      <td class="${difClasse(r.dif_bica)}">${fmt2(numOuNull(r.dif_bica))}</td>
+      <td class="${difClasse(r.dif_lowgrades)}">${fmt2(numOuNull(r.dif_lowgrades))}</td>
       <td style="font-size:10px;color:#2d4a3e;font-weight:500">${esc(r.certificate||'—')}</td>
       <td style="font-size:11px;color:#4a7a60">${esc(r.term||'—')}</td>
       <td style="font-size:11px;text-align:center">${esc(r.lots||'—')}</td>
@@ -3214,6 +3225,17 @@ function renderInf(){
       <td>${isAdmin?`<button class="btn-edit-inf" onclick="openInfEdit(${rid})">✎</button><button class="btn-del" onclick="delInfRow(${rid})">✕</button>`:''}</td>`;
     tbody.appendChild(tr);
   });
+}
+
+// Diff Bica / Diff Lowgrades / Client: opcionais (vazio = null)
+function numOuNull(v){if(v===''||v==null)return null;const n=parseFloat(v);return isNaN(n)?null:n;}
+function difClasse(v){const n=numOuNull(v);return n==null?'':(n<0?'dif-neg':'dif-pos');}
+function inputNum(id){return numOuNull(document.getElementById(id)?.value);}
+function inputCliente(id){const v=(document.getElementById(id)?.value||'').trim().toUpperCase();return v||null;}
+function atualizaListaClientes(){
+  const dl=document.getElementById('cliente-list');if(!dl)return;
+  const nomes=[...new Set(infRows.map(r=>(r.cliente||'').trim()).filter(Boolean))].sort();
+  dl.innerHTML=nomes.map(n=>`<option value="${esc(n)}"></option>`).join('');
 }
 
 async function addInfRow(){
@@ -3227,13 +3249,15 @@ async function addInfRow(){
   const fLotsVal=document.getElementById('fLots')?.value||null;
   const fHedgeDateVal=document.getElementById('fHedgeDate')?.value||null;
   const fCertVal=certGetValue('cert-inf')||null;
-  if(!data||isNaN(sacas)||sacas<=0||isNaN(dif)){alert('Please fill in Date, Bags and Diff.');return;}
+  const cliente=inputCliente('fCliente'),dif_bica=inputNum('fDifBica'),dif_lowgrades=inputNum('fDifLow');
+  if(!data||isNaN(sacas)||sacas<=0||isNaN(dif)){alert('Please fill in Date, Bags and Diff MTGB.');return;}
   const btn=document.getElementById('btnAddInf');btn.disabled=true;btn.textContent='Saving...';
   try{
-    const res=await fetch(`${SUPA_URL}/rest/v1/lancamentos`,{method:'POST',headers:authH({'Prefer':'return=representation'}),body:JSON.stringify({data,tipo,sacas,qual,dif,especie,term:fTermVal||null,lots:fLotsVal,hedge_date:fHedgeDateVal,certificate:fCertVal})});
+    const res=await fetch(`${SUPA_URL}/rest/v1/lancamentos`,{method:'POST',headers:authH({'Prefer':'return=representation'}),body:JSON.stringify({data,tipo,sacas,qual,dif,dif_bica,dif_lowgrades,cliente,especie,term:fTermVal||null,lots:fLotsVal,hedge_date:fHedgeDateVal,certificate:fCertVal})});
     if(!res.ok)throw new Error(await res.text());
     const[novo]=await res.json();infRows.unshift(novo);
     document.getElementById('fSacas').value='';document.getElementById('fQual').value='';document.getElementById('fDif').value='';document.getElementById('fEspecie').value='ARABICA';
+    document.getElementById('fDifBica').value='';document.getElementById('fDifLow').value='';document.getElementById('fCliente').value='';
     if(document.getElementById('fTerm'))document.getElementById('fTerm').value='';
     if(document.getElementById('fLots')){document.getElementById('fLots').value='';document.getElementById('fLots').dataset.userEdited='false';}
     if(document.getElementById('fLots-badge'))document.getElementById('fLots-badge').textContent='';
@@ -3262,6 +3286,8 @@ function openInfEdit(id){
   document.getElementById('eData').value=r.data;document.getElementById('eTipo').value=r.tipo;
   document.getElementById('eSacas').value=r.sacas;document.getElementById('eQual').value=r.qual||'';
   document.getElementById('eDif').value=r.dif;document.getElementById('eEspecie').value=r.especie||'ARABICA';
+  document.getElementById('eDifBica').value=r.dif_bica??'';document.getElementById('eDifLow').value=r.dif_lowgrades??'';
+  document.getElementById('eCliente').value=r.cliente||'';
   document.getElementById('eTerm').innerHTML=termOptions(r.term);document.getElementById('eLots').value=r.lots||'';
   document.getElementById('eHedgeDate').value=r.hedge_date||'';
   certSetValue('cert-modal',r.certificate||'');
@@ -3276,7 +3302,7 @@ async function saveInfEdit(){
   const qual=document.getElementById('eQual').value.trim().toUpperCase();
   const dif=parseFloat(document.getElementById('eDif').value);
   const especie=document.getElementById('eEspecie').value;
-  if(!data||isNaN(sacas)||sacas<=0||isNaN(dif)){alert('Please fill in all fields.');return;}
+  if(!data||isNaN(sacas)||sacas<=0||isNaN(dif)){alert('Please fill in Date, Bags and Diff MTGB.');return;}
   if(termValido(document.getElementById('eTerm').value)===null){alert('Choose a registered Term from the list.');return;}
   const repetir=Math.max(1,parseInt(document.getElementById('eRepetir')?.value)||1);
   const btn=document.getElementById('btnSaveEdit');btn.disabled=true;
@@ -3286,7 +3312,7 @@ async function saveInfEdit(){
     const eLots=document.getElementById('eLots').value||null;
     const eHedgeDate=document.getElementById('eHedgeDate').value||null;
     const eCertificate=certGetValue('cert-modal')||null;
-    const payload={data,tipo,sacas,qual,dif,especie,term:eTerm,lots:eLots,hedge_date:eHedgeDate,certificate:eCertificate};
+    const payload={data,tipo,sacas,qual,dif,dif_bica:inputNum('eDifBica'),dif_lowgrades:inputNum('eDifLow'),cliente:inputCliente('eCliente'),especie,term:eTerm,lots:eLots,hedge_date:eHedgeDate,certificate:eCertificate};
 
     if(repetir===1){
       // Editar o registro existente
@@ -3571,17 +3597,19 @@ async function salvarImagemInformativo(){
     const thStyle='padding:8px 12px;text-align:left;font-size:9px;font-weight:600;color:#5a7a68;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #dde8e2;background:#f5f9f6;white-space:nowrap';
     const tdStyle='padding:8px 12px;border-bottom:1px solid #edf3ef;font-size:11px;color:#1a1a1a';
     document.getElementById('ipf-table').innerHTML=
-      `<thead><tr>${['Date','Type','Bags','Quality','Variety','Diff','Certificate','Term','Lots','Hedge Date'].map(h=>`<th style="${thStyle}">${h}</th>`).join('')}</tr></thead>`+
+      `<thead><tr>${['Date','Type','Client','Bags','Quality','Variety','Diff MTGB','Diff Bica','Diff Lowgrades','Certificate','Term','Lots','Hedge Date'].map(h=>`<th style="${thStyle}">${h}</th>`).join('')}</tr></thead>`+
       `<tbody>${sorted.map((r,i)=>{
         const d=Number(r.dif);
         const bg=i%2===0?'#fff':'#fafcfb';
         return `<tr style="background:${bg}">
           <td style="${tdStyle}">${esc(fmtDate(r.data))}</td>
           <td style="${tdStyle}"><span style="padding:2px 9px;border-radius:20px;font-size:10px;font-weight:600;background:${r.tipo==='COMPRA'?'#e3eef9':'#e3f4e3'};color:${r.tipo==='COMPRA'?'#1a4f82':'#1a5c1a'}">${r.tipo==='COMPRA'?'PURCHASE':r.tipo==='VENDA'?'SALE':esc(r.tipo)}</span></td>
+          <td style="${tdStyle};color:#2d4a3e;font-weight:500">${esc(r.cliente||'—')}</td>
           <td style="${tdStyle}">${esc(r.sacas)}</td>
           <td style="${tdStyle}">${esc(r.qual||'—')}</td>
           <td style="${tdStyle}"><span style="padding:2px 9px;border-radius:20px;font-size:10px;font-weight:600;background:${r.especie==='CONILON'?'#f0e8ff':'#fef3e2'};color:${r.especie==='CONILON'?'#4a1a7a':'#7a4f00'}">${esc(r.especie||'ARABICA')}</span></td>
           <td style="${tdStyle};font-weight:500;color:${d<0?'#922020':'#1e5c1e'}">${fmt2(d)}</td>
+          ${[r.dif_bica,r.dif_lowgrades].map(v=>{const n=numOuNull(v);return `<td style="${tdStyle};font-weight:500;color:${n==null?'#1a1a1a':(n<0?'#922020':'#1e5c1e')}">${fmt2(n)}</td>`;}).join('')}
           <td style="${tdStyle};color:#2d4a3e;font-weight:500">${esc(r.certificate||'—')}</td>
           <td style="${tdStyle};color:#4a7a60">${esc(r.term||'—')}</td>
           <td style="${tdStyle};text-align:center">${esc(r.lots||'—')}</td>
@@ -3615,9 +3643,9 @@ function exportInfExcel(){
   const compras=byDate.filter(r=>r.tipo==='COMPRA'),vendas=byDate.filter(r=>r.tipo==='VENDA');
   const dc=medW(compras),dv=medW(vendas);
   const wb=XLSX.utils.book_new();
-  const ws=XLSX.utils.aoa_to_sheet([['DAILY ACTIVITY REPORT · BRASCOF'],['Gerado em:',new Date().toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})],[],['DATE','TYPE','BAGS','QUALITY','VARIETY','DIFF'],...byDate.map(r=>[fmtDate(r.data),r.tipo==='COMPRA'?'PURCHASE':r.tipo==='VENDA'?'SALE':r.tipo,r.sacas,r.qual,r.especie||'ARABICA',Number(r.dif)])]);
-  ws['!cols']=[{wch:14},{wch:10},{wch:10},{wch:12},{wch:12},{wch:14}];
-  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:5}}];
+  const ws=XLSX.utils.aoa_to_sheet([['DAILY ACTIVITY REPORT · BRASCOF'],['Gerado em:',new Date().toLocaleDateString('pt-BR',{weekday:'long',year:'numeric',month:'long',day:'numeric'})],[],['DATE','TYPE','CLIENT','BAGS','QUALITY','VARIETY','DIFF MTGB','DIFF BICA','DIFF LOWGRADES'],...byDate.map(r=>[fmtDate(r.data),r.tipo==='COMPRA'?'PURCHASE':r.tipo==='VENDA'?'SALE':r.tipo,r.cliente||'',r.sacas,r.qual,r.especie||'ARABICA',Number(r.dif),numOuNull(r.dif_bica)??'',numOuNull(r.dif_lowgrades)??''])]);
+  ws['!cols']=[{wch:14},{wch:10},{wch:16},{wch:10},{wch:12},{wch:12},{wch:12},{wch:12},{wch:16}];
+  ws['!merges']=[{s:{r:0,c:0},e:{r:0,c:8}}];
   const de=document.getElementById('fDtDe').value,ate=document.getElementById('fDtAte').value;
   const periodo=de&&ate?`${fmtDate(de)} a ${fmtDate(ate)}`:'Todos os registros';
   const wsRes=XLSX.utils.aoa_to_sheet([['EXECUTIVE SUMMARY — BRASCOF'],['Período:',periodo],[],['INDICATOR','PURCHASE','SALE'],['Bags',sumQ(compras),sumQ(vendas)],['Avg Diff',dc!=null?dc.toFixed(2):'—',dv!=null?dv.toFixed(2):'—']]);
