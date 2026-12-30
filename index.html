@@ -812,6 +812,7 @@ tbody tr:hover{background:#fafcfb}
       <button class="btn-clear-inf" onclick="clearHedgeDates()" style="border-color:#c8b87a;color:#7a5a00">Clear</button>
     </div>
     <div style="margin-left:auto;display:flex;gap:8px">
+        <span id="infSyncStatus" style="font-size:10px;color:#6b8c7a;align-self:center;max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
         <button class="btn-export-inf" onclick="exportInfExcel()">↓ Excel</button>
         <button class="btn-export-inf" id="btnSaveInfImg" onclick="salvarImagemInformativo()" style="gap:5px">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
@@ -1253,7 +1254,7 @@ async function showPortal(email){
       catch(e2){setStatus(false,'connection failed — refresh the page');}
     },5000);
   }
-  fetchInfRows();populateCidades();
+  fetchInfRows().then(()=>sincronizarDigisul());populateCidades();
   calc();calcDiff();calcPreco();
 }
 
@@ -3017,6 +3018,28 @@ async function fetchInfRows(){
   }catch(e){
     setStatus(false,'connection error — retrying...');
     setTimeout(()=>fetchInfRows(),8000);
+  }
+}
+
+// ── Importação automática do DigiSul ──
+// Compras, vendas internas e exportações lançadas no DigiSul com emissão a partir de 31/12/2026
+// entram sozinhas (brascof-api /api/daily-report-sync), uma vez por contrato, na data de emissão.
+async function sincronizarDigisul(){
+  const el=document.getElementById('infSyncStatus');
+  const tok=EMBUTIDO?tokenPortal():accessToken;
+  if(!tok||!el)return;
+  el.style.color='#6b8c7a';el.title='';el.textContent='DigiSul: checking new contracts...';
+  try{
+    const r=await fetchComTimeout(VERCEL_URL+'/api/daily-report-sync',{method:'POST',headers:{'Authorization':'Bearer '+tok}},65000);
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+    const imp=j.importados||[];
+    if(imp.length)await fetchInfRows();
+    el.textContent=imp.length?`DigiSul: ${imp.length} new ${imp.length===1?'entry':'entries'} imported`:'DigiSul: up to date';
+    const sem=(j.semGrupo||[]).map(s=>s.contrato+(s.peneira?' ('+s.peneira+')':'')).join(', ');
+    el.title=(imp.length?'Imported: '+imp.map(x=>x.contrato).join(', '):'')+(sem?(imp.length?'\n':'')+'Screen without group (diff in Bica): '+sem:'');
+  }catch(e){
+    el.style.color='#922020';el.textContent='DigiSul: import failed';el.title=e.message;
   }
 }
 
